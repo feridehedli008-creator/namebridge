@@ -71,7 +71,7 @@ Network URL: the site address, then `/name_bridge`. The bridge shares `compare_n
 1. A button that uses the bridge directly, with no AI key.
 2. An agent that loads the NameBridge network.
 
-The consent card shows the names that will be passed. If you move NameBridge, change the NameBridge address in `partner/config.js`, `partner/scholarship_desk.hocon` and `partner/agent-manifest.json`, then build again:
+The consent card shows the names that will be passed. If you move NameBridge, change the NameBridge address in `partner/config.js`, `partner/scholarship_desk.hocon` and `partner/agent-manifest.json`, and the tool name in its instructions (`check_partner.mjs` prints it), then build again:
 
 ```
 node tools/build_network.mjs partner/scholarship_desk.hocon --manifest partner/agent-manifest.json
