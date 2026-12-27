@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbour Scholarship Desk (demo)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <p class="demo">Demo site. This office is made up. It shows how another site asks NameBridge for help.</p>
+  <main>
+    <h1>Harbour Scholarship Desk</h1>
+    <p>Before you apply, check that your name is the same in both documents.</p>
+    <form id="application">
+      <label for="passport-name">Name in your passport</label>
+      <input id="passport-name" maxlength="80" autocomplete="off" spellcheck="false" value="Şəbnəm Cəfərova">
+      <label for="diploma-name">Name in your diploma</label>
+      <input id="diploma-name" maxlength="80" autocomplete="off" spellcheck="false" value="Shabnam Jafarova">
+      <button type="submit">Check my names</button>
+    </form>
+    <p id="status" role="status"></p>
+    <ul id="details"></ul>
+
+    <dialog id="consent" aria-labelledby="consent-title">
+      <h2 id="consent-title">Ask NameBridge about these names?</h2>
+      <p>The names are different. NameBridge can say if spelling rules explain it. This page will load NameBridge's checker from <strong id="consent-origin"></strong> and give it only these two names:</p>
+      <pre id="consent-data"></pre>
+      <button type="button" id="allow">Ask NameBridge</button>
+      <button type="button" class="plain" id="decline">Do not ask</button>
+    </dialog>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the desk assistant</h2>
+      <p>The assistant can ask the NameBridge agents, after you agree on a card.</p>
+      <p class="assistant-note">It needs your own AI key. Your messages and the two names go to the AI provider you choose.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

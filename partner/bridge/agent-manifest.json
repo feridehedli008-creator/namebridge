@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "scholarship_desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

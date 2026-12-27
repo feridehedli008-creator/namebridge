@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "scholarship_desk",
+      "front_man": "desk_guide",
+      "aliases": [
+        "scholarship_desk",
+        "desk_guide"
+      ],
+      "url": "scholarship_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

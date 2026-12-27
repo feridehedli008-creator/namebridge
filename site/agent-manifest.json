@@ -1,0 +1,81 @@
+{
+  "brand": "NameBridge Assistant",
+  "networks": [
+    {
+      "name": "name_bridge",
+      "front_man": "name_guide",
+      "hocon": "./name_bridge.network.json",
+      "description": "Ask whether two spellings can be the same name, and why the letters changed.",
+      "tags": [
+        "agentified-website",
+        "names",
+        "documents",
+        "transliteration"
+      ],
+      "sample_queries": [
+        "Are Şəbnəm Cəfərova and Shabnam Jafarova the same name?",
+        "How else could Xəyal Quliyev be spelled in old documents?",
+        "My passport says Şəbnəm Cəfərova and my diploma says Sebnem Ceferova. Write a letter for the admissions office.",
+        "Can you confirm to my bank that both documents are mine?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "NameBridge calls no other site. Other sites can call NameBridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "name_bridge",
+    "front_man": "name_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#202a5e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "name_bridge",
+        "front_man": "name_guide",
+        "aliases": [
+          "name_bridge",
+          "name_guide"
+        ],
+        "url": "name_bridge"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_page_state",
+      "compare_names",
+      "list_spellings",
+      "fill_letter"
+    ]
+  }
+}

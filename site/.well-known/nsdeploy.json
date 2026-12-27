@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "name_bridge",
+      "front_man": "name_guide",
+      "aliases": [
+        "name_bridge",
+        "name_guide"
+      ],
+      "url": "name_bridge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
