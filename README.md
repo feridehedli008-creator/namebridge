@@ -4,7 +4,8 @@ One person, two spellings. A passport says Şəbnəm Cəfərova and a diploma sa
 
 It is an open agentic website for the Cognizant Open Agentic Web Challenge: people can use the page, and other websites can call its agents.
 
-Live site: https://feridehedli008-creator.github.io/namebridge/
+- Live site: https://feridehedli008-creator.github.io/namebridge/
+- Demo office that calls it: https://harbour-desk-demo.netlify.app/
 
 ## The problem
 
@@ -47,7 +48,7 @@ To use the assistant, open "AI model settings" on the page and connect a provide
 
 ```
 node --test "site/tests/*.test.mjs"
-node tools/check_partner.mjs https://feridehedli008-creator.github.io/namebridge/name_bridge --origin http://localhost:8081
+node tools/check_partner.mjs https://feridehedli008-creator.github.io/namebridge/name_bridge --origin https://harbour-desk-demo.netlify.app
 ```
 
 The tests run the real checker, page code, network and runtime with a scripted model. One test compares 91 Azerbaijani names, written for the test, with each other. None of the 4,095 pairs is called the same name.
