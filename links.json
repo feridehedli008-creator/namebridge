@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "name_bridge": {}
+  }
+}

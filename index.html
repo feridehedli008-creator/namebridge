@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NameBridge: one name, different spellings</title>
+  <meta name="description" content="Check whether two spellings of a name in your documents can be the same name, see why each letter changed, and write a letter that explains it.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the checker</a>
+  <header class="top">
+    <a class="brand" href="#main">NameBridge</a>
+    <nav aria-label="Sections">
+      <a href="#spellings-section">Other spellings</a>
+      <a href="#letter-section">Letter</a>
+      <a href="#rules-section">Letter rules</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#sites-section">For other sites</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Your passport and your diploma spell your name differently</h1>
+      <p class="lead">Type both spellings. NameBridge shows which letters changed and why, for names written in Azerbaijani, Turkish or Russian letters.</p>
+      <form id="compare-form" class="papers">
+        <div class="paper">
+          <label for="first-document">First document</label>
+          <select id="first-document"></select>
+          <label for="first-name">Name in this document</label>
+          <input id="first-name" type="text" maxlength="80" autocomplete="off" spellcheck="false" lang="az" required>
+        </div>
+        <div class="paper">
+          <label for="second-document">Second document</label>
+          <select id="second-document"></select>
+          <label for="second-name">Name in this document</label>
+          <input id="second-name" type="text" maxlength="80" autocomplete="off" spellcheck="false" lang="az" required>
+        </div>
+        <div class="actions">
+          <button type="submit">Compare spellings</button>
+          <button type="button" class="plain" id="example">Try an example</button>
+          <p class="quiet">The check runs in your browser. The names are not sent anywhere.</p>
+        </div>
+      </form>
+      <p id="compare-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="result" aria-labelledby="verdict" aria-live="polite" hidden>
+      <h2 id="verdict"></h2>
+      <div id="bridge"></div>
+      <ul id="warnings"></ul>
+      <div id="rules-used-block" class="scroll">
+        <table>
+          <caption>Why the letters changed</caption>
+          <thead><tr><th scope="col">Letters</th><th scope="col">Reason</th><th scope="col">Where it comes from</th></tr></thead>
+          <tbody id="rules-used"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="letter-section" aria-labelledby="letter-title">
+      <h2 id="letter-title">Explanation letter</h2>
+      <p>Uses the two names and documents above. NameBridge writes the letter only when every changed letter has a known reason.</p>
+      <form id="letter-form" class="inline">
+        <div>
+          <label for="recipient">Who is it for? (optional)</label>
+          <input id="recipient" type="text" maxlength="80" autocomplete="off" placeholder="Admissions office">
+        </div>
+        <button type="submit">Write the letter</button>
+      </form>
+      <p id="letter-error" class="error" role="alert" hidden></p>
+      <div id="letter-output" hidden>
+        <label for="letter-text">Your letter. Read it and change anything that is not right.</label>
+        <textarea id="letter-text" rows="26" spellcheck="false"></textarea>
+        <div class="actions">
+          <button type="button" id="copy-letter">Copy the letter</button>
+          <button type="button" class="plain" id="print-letter">Print the letter</button>
+          <p id="copy-status" class="quiet" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="spellings-section" aria-labelledby="spellings-title">
+      <h2 id="spellings-title">Other spellings to look for</h2>
+      <p>Type a name in Azerbaijani or Turkish letters to see how offices often rewrite it. Use the list to find old records.</p>
+      <form id="spellings-form" class="inline">
+        <div>
+          <label for="native-name">Name in its own letters</label>
+          <input id="native-name" type="text" maxlength="80" autocomplete="off" spellcheck="false" lang="az" placeholder="Xəyal Quliyev" required>
+        </div>
+        <button type="submit">List spellings</button>
+      </form>
+      <p id="spellings-error" class="error" role="alert" hidden></p>
+      <dl id="spellings"></dl>
+    </section>
+
+    <section id="rules-section" aria-labelledby="rules-title">
+      <h2 id="rules-title">The passport standard has no rule for Ə</h2>
+      <p>ICAO Doc 9303 is the standard for machine readable passports. Its tables (Part 3, Section 6, 8th edition, 2021) give a Latin spelling for Ç, Ğ, İ, Ö, Ş and Ü. The letter Ə, one of the most common in Azerbaijani names, is not in them. That is why the same person can be Ali in one document and Eli in another.</p>
+      <details>
+        <summary>See every letter rule NameBridge uses</summary>
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col">Letter</th><th scope="col">Passport standard</th><th scope="col">Common habit</th></tr></thead>
+            <tbody id="all-rules"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the NameBridge assistant</h2>
+      <p>Ask in your own words, in any language. The assistant uses the same checker as this page and can prepare the letter for you.</p>
+      <p class="assistant-note">The assistant needs your own AI key. Your messages, with any names in them, and this page's result go to the AI provider you choose. You confirm before it changes the letter.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="sites-section" aria-labelledby="sites-title">
+      <h2 id="sites-title">Use NameBridge from another site</h2>
+      <p>A university, a bank or a visa service with its own agents can ask NameBridge when two names do not match. The check runs in the visitor's browser, and the site needs no server for it.</p>
+      <dl class="facts">
+        <div><dt>Agent network</dt><dd><a id="network-url" href="agent-manifest.json">name_bridge</a></dd></div>
+        <div><dt>Shared checks</dt><dd>compare_names and list_spellings, open to every site</dd></div>
+        <div><dt>Not shared</dt><dd>The letter and anything a visitor typed on this page</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>NameBridge compares spelling. It does not check identity and is not a legal service. An office can still ask for official proof.</p>
+  </footer>
+</body>
+</html>
